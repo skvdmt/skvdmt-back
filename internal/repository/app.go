@@ -237,7 +237,7 @@ func (a *App) updateTexts(ctx context.Context) {
         text, 
         '%CURRENT_YEAR%', 
         EXTRACT(YEAR FROM CURRENT_TIMESTAMP AT TIME ZONE 'Europe/Moscow')::text
-    ) from texts`
+    ) AS text from texts`
 	row, err := a.db.Query(ctx, query)
 	if err != nil {
 		model.Errors <- err
