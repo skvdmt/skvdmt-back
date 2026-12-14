@@ -233,7 +233,11 @@ func (a *App) updateAll(ctx context.Context) {
 
 // updateTexts Обновление текстов.
 func (a *App) updateTexts(ctx context.Context) {
-	const query = "select id, name, text from texts"
+	const query = `select id, name, replace(
+        text, 
+        '%CURRENT_YEAR%', 
+        EXTRACT(YEAR FROM CURRENT_TIMESTAMP AT TIME ZONE 'Europe/Moscow')::text
+    ) from texts`
 	row, err := a.db.Query(ctx, query)
 	if err != nil {
 		model.Errors <- err

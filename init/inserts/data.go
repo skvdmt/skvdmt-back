@@ -69,7 +69,7 @@ var requests = []request{
 	},
 	{
 		query: `INSERT INTO texts (name, text) VALUES ($1, $2);`,
-		args:  []any{"slog", "I'm allergic to else, buffered channels, recover, and generics."},
+		args:  []any{"slog", "I'm allergic to else, buffered channels, recover, context value, and generics."},
 	},
 	{
 		query: `INSERT INTO texts (name, text) VALUES ($1, $2);`,
@@ -126,6 +126,14 @@ var requests = []request{
 	{
 		query: `INSERT INTO libs(url) VALUES($1);`,
 		args:  []any{"https://github.com/gorilla/websocket"},
+	},
+	{
+		query: `INSERT INTO libs(url) VALUES($1);`,
+		args:  []any{"https://github.com/segmentio/kafka-go"},
+	},
+	{
+		query: `INSERT INTO libs(url) VALUES($1);`,
+		args:  []any{"https://github.com/redis/go-redis"},
 	},
 
 	// footer_links
