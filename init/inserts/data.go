@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	"strings"
-	"time"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -61,7 +60,7 @@ var requests = []request{
 	},
 	{
 		query: `INSERT INTO texts (name, text) VALUES ($1, $2);`,
-		args:  []any{"abou", fmt.Sprintf("Dmitry Skidanov — full stack engineer %d", time.Now().Year())},
+		args:  []any{"abou", "Dmitry Skidanov — full stack engineer %CURRENT_YEAR%"},
 	},
 	{
 		query: `INSERT INTO texts (name, text) VALUES ($1, $2);`,
